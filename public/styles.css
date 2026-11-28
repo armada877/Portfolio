@@ -30,9 +30,16 @@ hr::after {
   content: "";
   position: absolute;
   top: -2px;
-  left: 50%;
-  width: 120px;
+  left: clamp(min(60px, 50%), var(--mark-x, 50%), max(50%, calc(100% - 60px)));
+  width: min(120px, 100%);
   height: 2px;
   background: #ffb000;
   transform: translateX(-50%);
+  transition: left 120ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  hr::after {
+    transition: none;
+  }
 }
