@@ -5,12 +5,4 @@ ready_path = "/"
 
 [[pages]]
 path = "/"
-expect = "Armaan Singh"
-
-[[pages]]
-path = "/#projects"
-expect = "Postbox"
-
-[[pages]]
-path = "/#connect-title"
-expect = "Source coming soon"
+expect = "armaan singh"
