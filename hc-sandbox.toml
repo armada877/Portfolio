@@ -1,0 +1,12 @@
+name = "portfolio-site"
+containerfile = "Containerfile"
+port = 8080
+ready_path = "/"
+
+[[pages]]
+path = "/"
+expect = "Armaan Singh"
+
+[[pages]]
+path = "/#projects"
+expect = "fantasy-draft-console"
