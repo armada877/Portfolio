@@ -9,4 +9,8 @@ expect = "Armaan Singh"
 
 [[pages]]
 path = "/#projects"
-expect = "fantasy-draft-console"
+expect = "Postbox"
+
+[[pages]]
+path = "/#connect-title"
+expect = "Source coming soon"

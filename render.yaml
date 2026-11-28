@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: armaan-portfolio
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: ./public
+    autoDeployTrigger: "off"
