@@ -7,46 +7,51 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script src="mark.js" defer></script>
-  <script src="reveal.js" defer></script>
+  <script src="stage.js" defer></script>
 </head>
 <body>
   <header class="landing">
     <h1>armaan singh</h1>
     <div class="rule" aria-hidden="true"><span class="mark"></span></div>
   </header>
-  <main aria-label="projects">
-    <ul class="project-list">
-      <li>
-        <a class="project-row" href="https://github.com/armada877/postbox-app">
+  <main class="projects" aria-label="projects">
+    <div class="project-stage">
+      <nav class="project-labels" aria-label="choose a project">
+        <a href="#postbox">postbox</a>
+        <a href="#syn-cli">syn-cli</a>
+        <a href="#socket">socket</a>
+        <a href="#trmnl-server">trmnl-server</a>
+        <a href="#paper">molecular biology and evolution</a>
+      </nav>
+      <div class="stage-rule" aria-hidden="true"><span class="stage-mark"></span></div>
+      <div class="project-panels">
+        <article class="project-panel" id="postbox">
           <h2>postbox</h2>
           <p>a web page for your assistant: triage, approvals, and chat.</p>
-        </a>
-      </li>
-      <li>
-        <a class="project-row" href="https://github.com/armada877/syn-cli">
+          <a class="project-source" href="https://github.com/armada877/postbox-app">view source</a>
+        </article>
+        <article class="project-panel" id="syn-cli">
           <h2>syn-cli</h2>
           <p>syndicates your RSS and Atom feeds into a newspaper in your terminal.</p>
-        </a>
-      </li>
-      <li>
-        <div class="project-row">
-          <div class="project-title"><h2>socket</h2><span class="source-note">source coming soon</span></div>
+          <a class="project-source" href="https://github.com/armada877/syn-cli">view source</a>
+        </article>
+        <article class="project-panel" id="socket">
+          <h2>socket</h2>
           <p>a controller for a multi-agent coding workflow.</p>
-        </div>
-      </li>
-      <li>
-        <div class="project-row">
-          <div class="project-title"><h2>trmnl-server</h2><span class="source-note">source coming soon</span></div>
+          <span class="source-note">source coming soon</span>
+        </article>
+        <article class="project-panel" id="trmnl-server">
+          <h2>trmnl-server</h2>
           <p>a server for TRMNL e-ink displays.</p>
-        </div>
-      </li>
-      <li>
-        <a class="project-row" href="https://doi.org/10.1093/molbev/msad001">
+          <span class="source-note">source coming soon</span>
+        </article>
+        <article class="project-panel" id="paper">
           <h2>molecular biology and evolution</h2>
           <p>a paper published in jan 2023.</p>
-        </a>
-      </li>
-    </ul>
+          <a class="project-source" href="https://doi.org/10.1093/molbev/msad001">read the paper</a>
+        </article>
+      </div>
+    </div>
   </main>
   <footer>
     <a href="https://github.com/armada877">github</a>
