@@ -1,7 +1,7 @@
 const rule = document.querySelector('.rule');
 const mark = document.querySelector('.mark');
 let width = rule.clientWidth;
-let markWidth = Math.min(120, width);
+let markWidth = mark.getBoundingClientRect().width;
 let pointerX = null;
 
 function placeMark() {
@@ -32,7 +32,7 @@ window.addEventListener('pointerdown', (event) => {
 
 window.addEventListener('resize', () => {
   width = rule.clientWidth;
-  markWidth = Math.min(120, width);
+  markWidth = mark.getBoundingClientRect().width;
   placeMark();
 });
 
