@@ -1,0 +1,8 @@
+name = "portfolio-site"
+containerfile = "Containerfile"
+port = 8080
+ready_path = "/"
+
+[[pages]]
+path = "/"
+expect = "armaan singh"
