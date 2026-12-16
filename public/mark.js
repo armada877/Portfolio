@@ -3,7 +3,8 @@ const mark = document.querySelector('.mark');
 let width = rule.clientWidth;
 let markWidth = mark.getBoundingClientRect().width;
 let pointerX = null;
-let lastPointerType = null;
+let pointerDownType = null;
+const fingers = new Set();
 
 function placeMark() {
   const x = pointerX === null
@@ -19,22 +20,32 @@ function follow(x) {
 }
 
 function handlePointer(event) {
-  lastPointerType = event.pointerType;
   if (event.pointerType === 'mouse' || event.pointerType === 'pen') {
     follow(event.clientX);
   }
 }
 
-function handleTouch(event) {
-  if (lastPointerType !== 'pen') {
-    follow(event.touches[0].clientX);
+function firstFinger(touches) {
+  return [...touches].find((touch) => fingers.has(touch.identifier));
+}
+
+function handleTouchStart(event) {
+  if (pointerDownType !== 'pen') {
+    for (const touch of event.changedTouches) fingers.add(touch.identifier);
   }
+  handleTouchMove(event);
+}
+
+function handleTouchMove(event) {
+  const finger = firstFinger(event.touches);
+  if (finger) follow(finger.clientX);
 }
 
 function handleRelease(event) {
-  if (lastPointerType === 'pen') return;
-  if (event.touches.length > 0) {
-    handleTouch(event);
+  const released = [...event.changedTouches].filter((touch) => fingers.delete(touch.identifier));
+  if (released.length === 0) return;
+  if (firstFinger(event.touches)) {
+    handleTouchMove(event);
     return;
   }
 
@@ -44,9 +55,12 @@ function handleRelease(event) {
 }
 
 window.addEventListener('pointermove', handlePointer);
-window.addEventListener('pointerdown', handlePointer);
-window.addEventListener('touchstart', handleTouch, { passive: true });
-window.addEventListener('touchmove', handleTouch, { passive: true });
+window.addEventListener('pointerdown', (event) => {
+  pointerDownType = event.pointerType;
+  handlePointer(event);
+});
+window.addEventListener('touchstart', handleTouchStart, { passive: true });
+window.addEventListener('touchmove', handleTouchMove, { passive: true });
 window.addEventListener('touchend', handleRelease, { passive: true });
 window.addEventListener('touchcancel', handleRelease, { passive: true });
 
