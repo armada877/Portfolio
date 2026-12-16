@@ -3,7 +3,7 @@
   --name-size: calc(var(--link-size) * 1.25);
   --frame-inset: clamp(16px, 2vw, 32px);
   --corner-size: 24px;
-  --rule-inset: calc(var(--frame-inset) + var(--corner-size));
+  --rule-inset: var(--frame-inset);
   --rule-color: #4a4735;
   --rule-thickness: 2px;
   --mark-width: clamp(56px, 7vw, 112px);

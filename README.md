@@ -15,7 +15,7 @@ Touch input does not block scroll or link taps.
 Link text uses clamp(18px, 2.2vw, 32px).
 The name uses 1.25 times the link text size at all widths.
 Four fixed corners use the same color and thickness as the rule.
-The rule ends align with the corner ends.
+The rule ends align with the vertical arms of the corners.
 The amber mark is clamp(56px, 7vw, 112px) wide.
 It stays inside the rule.
 
