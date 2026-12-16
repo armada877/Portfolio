@@ -1,6 +1,12 @@
 :root {
-  --name-size: clamp(56px, 13vw, 220px);
-  --mark-width: calc(var(--name-size) * 0.55);
+  --link-size: clamp(18px, 2.2vw, 32px);
+  --name-size: calc(var(--link-size) * 1.25);
+  --frame-inset: clamp(16px, 2vw, 32px);
+  --corner-size: 24px;
+  --rule-inset: var(--frame-inset);
+  --rule-color: #4a4735;
+  --rule-thickness: 2px;
+  --mark-width: clamp(56px, 7vw, 112px);
   background: #0c0c0a;
   color: #d8c9ad;
   font-family: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
@@ -25,34 +31,79 @@ h1 {
   line-height: 1;
 }
 
+.frame {
+  position: fixed;
+  inset: var(--frame-inset);
+  pointer-events: none;
+}
+
+.corner {
+  position: absolute;
+  box-sizing: border-box;
+  width: var(--corner-size);
+  height: var(--corner-size);
+  border: 0 solid var(--rule-color);
+}
+
+.corner.top {
+  top: 0;
+  border-top-width: var(--rule-thickness);
+}
+
+.corner.bottom {
+  bottom: 0;
+  border-bottom-width: var(--rule-thickness);
+}
+
+.corner.left {
+  left: 0;
+  border-left-width: var(--rule-thickness);
+}
+
+.corner.right {
+  right: 0;
+  border-right-width: var(--rule-thickness);
+}
+
 .rule {
-  flex: 0 0 2px;
-  width: 100%;
-  height: 2px;
+  align-self: center;
+  flex: 0 0 var(--rule-thickness);
+  width: calc(100% - 2 * var(--rule-inset));
+  height: var(--rule-thickness);
   margin-top: clamp(16px, 2vw, 32px);
-  background: #4a4735;
+  background: var(--rule-color);
 }
 
 .mark {
   display: block;
   width: min(var(--mark-width), 100%);
-  height: 2px;
+  height: var(--rule-thickness);
   background: #ffb000;
-  transform: translate3d(max(0px, calc((100vw - var(--mark-width)) / 2)), 0, 0);
+  transform: translate3d(max(0px, calc((100vw - 2 * var(--rule-inset) - var(--mark-width)) / 2)), 0, 0);
   will-change: transform;
+}
+
+.mark.returning {
+  transition: transform 250ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark.returning {
+    transition: none;
+  }
 }
 
 nav {
   display: flex;
   justify-content: center;
-  gap: clamp(48px, 10vw, 192px);
+  gap: clamp(32px, 7vw, 96px);
   margin-top: clamp(20px, 2vw, 32px);
-  font-size: clamp(18px, 2.2vw, 32px);
+  font-size: var(--link-size);
   line-height: 1.4;
 }
 
 a {
-  color: #d8c9ad;
+  color: #ab9f89;
   text-decoration: none;
 }
 
