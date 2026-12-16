@@ -1,5 +1,21 @@
 const rule = document.querySelector('.rule');
 const mark = document.querySelector('.mark');
+const name = document.querySelector('h1');
+const phone = window.matchMedia('(max-width: 600px)');
+
+function sizeName() {
+  document.documentElement.style.removeProperty('--name-size');
+  if (!phone.matches) return;
+
+  const context = document.createElement('canvas').getContext('2d');
+  const style = getComputedStyle(name);
+  context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+  const textWidth = context.measureText(name.textContent).width;
+  const size = parseFloat(style.fontSize) * (document.documentElement.clientWidth - 32) / textWidth;
+  document.documentElement.style.setProperty('--name-size', `${size}px`);
+}
+
+sizeName();
 let width = rule.clientWidth;
 let markWidth = mark.getBoundingClientRect().width;
 let pointerX = null;
@@ -30,10 +46,14 @@ window.addEventListener('pointerdown', (event) => {
   }
 });
 
-window.addEventListener('resize', () => {
+function updateLayout() {
+  sizeName();
   width = rule.clientWidth;
   markWidth = mark.getBoundingClientRect().width;
   placeMark();
-});
+}
+
+window.addEventListener('resize', updateLayout);
+document.fonts.addEventListener('loadingdone', updateLayout);
 
 placeMark();
