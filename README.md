@@ -8,7 +8,10 @@ It uses HTML, CSS, and JavaScript.
 Edit `public/index.html` to change the text.
 Edit `public/styles.css` to change its appearance.
 `public/mark.js` moves the amber mark with the pointer.
-Touch input centers the mark.
+On touch screens, the mark follows the finger while it touches the page.
+On release, the mark eases back to the center.
+With reduced motion, the mark moves to the center immediately.
+Touch input does not block scroll or link taps.
 Link text uses clamp(18px, 2.2vw, 32px).
 The name uses 1.25 times the link text size at all widths.
 Four fixed corners use the same color and thickness as the rule.

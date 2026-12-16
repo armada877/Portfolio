@@ -83,6 +83,16 @@ h1 {
   will-change: transform;
 }
 
+.mark.returning {
+  transition: transform 250ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark.returning {
+    transition: none;
+  }
+}
+
 nav {
   display: flex;
   justify-content: center;
